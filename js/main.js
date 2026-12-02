@@ -564,17 +564,12 @@
     // ===========================
     function initHeroVisualParallax() {
         const hero = $('#hero');
-        const stage = $('.intro-grid');
-        const copy = $('.intro-copy');
         const cloudWrapper = $('.hero-clouds-wrapper');
-        const cardsLayer = $('.hero-cards-layer');
-        if (!hero || !stage || !copy || !cloudWrapper || !cardsLayer) return;
+        if (!hero || !cloudWrapper) return;
 
-        const cards = $$('.floating-card', cardsLayer);
-        const clearance = 24;
         let geometry;
 
-        // Stop the restored loops when the hero or browser tab isn't visible.
+        // Pause the cloud animation when the hero or browser tab isn't visible.
         let heroVisible = true;
         const updateMotionVisibility = () => hero.classList.toggle('is-offscreen', Boolean(document.hidden) || !heroVisible);
         if ('IntersectionObserver' in window) {
@@ -589,43 +584,18 @@
         const updateParallax = () => {
             if (!geometry) return;
             const scrolled = reducedMotionMedia.matches ? 0 : Math.max(0, window.pageYOffset - geometry.start);
-            const cloudScrolled = reducedMotionMedia.matches ? 0 : Math.max(0, window.pageYOffset - geometry.cloudStart);
-            const cloudOffset = cloudScrolled * geometry.cloudFactor;
-            const cardsOffset = Math.min(scrolled * geometry.cardsFactor, geometry.cardsLimit);
-
+            const cloudOffset = scrolled * geometry.factor;
             cloudWrapper.style.setProperty('--hero-parallax-y', `${cloudOffset.toFixed(2)}px`);
-            cardsLayer.style.setProperty('--hero-parallax-y', `${cardsOffset.toFixed(2)}px`);
         };
 
         const measureParallax = () => {
-            // Measure resting positions so scrolling never compounds previous offsets.
-            cloudWrapper.style.setProperty('--hero-parallax-y', '0px');
-            cardsLayer.style.setProperty('--hero-parallax-y', '0px');
-
             const heroRect = hero.getBoundingClientRect();
-            const bounds = stage.getBoundingClientRect();
-            const copyRect = copy.getBoundingClientRect();
-            const isMobile = window.innerWidth <= 768;
-            const isTablet = window.innerWidth <= 1024;
             const cloudProgress = (from, to) => Math.max(0, Math.min(1, (window.innerWidth - from) / (to - from)));
             const navHeight = navbar?.getBoundingClientRect?.().height ?? (window.innerWidth <= 800 ? 64 : 72);
-            let cardsLimit = isMobile ? 12 : isTablet ? 16 : 24;
-
-            cards.forEach(card => {
-                const rect = card.getBoundingClientRect();
-                cardsLimit = Math.min(cardsLimit, bounds.bottom - clearance - rect.bottom);
-                const besideCopy = rect.right + clearance <= copyRect.left || rect.left - clearance >= copyRect.right;
-                if (!besideCopy && rect.top < copyRect.bottom) {
-                    cardsLimit = Math.min(cardsLimit, copyRect.top - clearance - rect.bottom);
-                }
-            });
 
             geometry = {
-                start: heroRect.top + window.pageYOffset,
-                cloudStart: heroRect.top + window.pageYOffset - navHeight + 64 + 8 * cloudProgress(390, 900),
-                cloudFactor: 0.1 + 0.06 * cloudProgress(390, 900) + 0.04 * cloudProgress(900, 1440),
-                cardsFactor: isMobile ? 0.12 : isTablet ? 0.18 : 0.2,
-                cardsLimit: Math.max(0, cardsLimit)
+                start: heroRect.top + window.pageYOffset - navHeight + 64 + 8 * cloudProgress(390, 900),
+                factor: 0.1 + 0.06 * cloudProgress(390, 900) + 0.04 * cloudProgress(900, 1440)
             };
             updateParallax();
         };
@@ -633,9 +603,6 @@
         registerViewportHandler(updateParallax, { scroll: true });
         registerViewportHandler(measureParallax, { resize: true, run: true });
         document.fonts?.ready.then(measureParallax);
-        if ('ResizeObserver' in window) {
-            new ResizeObserver(measureParallax).observe(copy);
-        }
         if (typeof reducedMotionMedia.addEventListener === 'function') {
             reducedMotionMedia.addEventListener('change', updateParallax);
         } else if (typeof reducedMotionMedia.addListener === 'function') {

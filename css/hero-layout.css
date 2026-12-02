@@ -21,15 +21,6 @@
     transform-origin: center;
     transform: translate(0px, 0px) scale(1);
   }
-  #hero .card-1 {
-    transform: translate(307.116px, -16.985px) scale(1);
-  }
-  #hero .card-4 {
-    transform: translate(-78.378px, 31.858px) scale(1);
-  }
-  #hero .card-2 {
-    transform: translate(-267.306px, -9.993px) scale(1);
-  }
 }
 
 /* tablet */
@@ -44,15 +35,6 @@
     transform-origin: center;
     transform: translate(0px, 0px) scale(1);
   }
-  #hero .card-1 {
-    transform: translate(151.477px, 23.157px) scale(1);
-  }
-  #hero .card-4 {
-    transform: translate(-43.021px, 54.63px) scale(1);
-  }
-  #hero .card-2 {
-    transform: translate(-49.323px, -60.093px) scale(1);
-  }
 }
 
 /* mobile */
@@ -66,14 +48,5 @@
     transform-box: fill-box;
     transform-origin: center;
     transform: translate(0px, 0px) scale(1);
-  }
-  #hero .card-1 {
-    transform: translate(-10px, 4px) scale(1);
-  }
-  #hero .card-4 {
-    transform: translate(23.333px, 51.333px) scale(1);
-  }
-  #hero .card-2 {
-    transform: translate(-10px, -33.333px) scale(1);
   }
 }
