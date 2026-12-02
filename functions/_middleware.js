@@ -12,7 +12,7 @@ const CONTENT_SECURITY_POLICY = [
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net",
     // Hashes cover the inline theme bootstrap and JSON-LD in index.html.
     // Keep this policy and _headers in sync; the local middleware tests check the hashes.
-    "script-src 'self' 'sha256-jW63N2sbMMHrCfafQcMA+XnRtdOVJJVrQdKnX7m+bhk=' 'sha256-dww2fUM9o9UaYnDQ2m8anIsKfWzRGbFOjqIjsoTDusA=' https://challenges.cloudflare.com https://static.cloudflareinsights.com",
+    "script-src 'self' 'sha256-jW63N2sbMMHrCfafQcMA+XnRtdOVJJVrQdKnX7m+bhk=' 'sha256-kfIbRSMpwG+Y4r/oYoRzYlm7cjXeUG1Yicr8peBOvRA=' https://challenges.cloudflare.com https://static.cloudflareinsights.com",
     "connect-src 'self' https://challenges.cloudflare.com https://free.freeipapi.com https://cloudflareinsights.com",
     "frame-src https://challenges.cloudflare.com",
     "manifest-src 'self'",
