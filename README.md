@@ -1,6 +1,6 @@
 # [CloudWithDavid.com](https://cloudwithdavid.com)
 
-The site functions as my portfolio for projects, blog, and visible proof of progress.
+Cloud With David is my professional brand for cloud infrastructure, automation, and applied AI. I share projects and technical writing in my engineering portfolio at cloudwithdavid.com.
 
 I use Codex for this custom-built static frontend with Cloudflare-based serverless handling for contact submissions, security hardening, and deployment.
 
